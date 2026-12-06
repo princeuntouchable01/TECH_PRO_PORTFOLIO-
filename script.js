@@ -1,104 +1,122 @@
 
-/* TECH PRO LUXE — lightweight navigation and contact-form behaviour. */
-(() => {
-  const toggle = document.querySelector('.nav-toggle');
-  const nav = document.getElementById('primary-nav');
+document.addEventListener("DOMContentLoaded", () => {
+  // Current year
+  const year = document.querySelector("#year");
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
 
-  if (toggle && nav) {
-    const label = toggle.querySelector('.nav-toggle__label');
-    const setOpen = (open) => {
-      nav.classList.toggle('is-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-      if (label) label.textContent = open ? 'Close' : 'Menu';
-    };
+  // Mobile navigation
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navigation = document.querySelector(".site-nav");
 
-    toggle.addEventListener('click', () => {
-      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  if (menuToggle && navigation) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      navigation.classList.toggle("is-open", !isOpen);
     });
-    nav.addEventListener('click', (event) => {
-      if (event.target.closest('a')) setOpen(false);
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
-    document.addEventListener('click', (event) => {
-      if (nav.classList.contains('is-open') && !nav.contains(event.target) && !toggle.contains(event.target)) {
-        setOpen(false);
-      }
-    });
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 900) setOpen(false);
+
+    navigation.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+        navigation.classList.remove("is-open");
+      });
     });
   }
 
-  // Highlight the section currently nearest the top reading area.
-  const navLinks = [...document.querySelectorAll('.nav ul a[href^="#"]')];
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
+  // Scroll progress indicator
+  const progressBar = document.querySelector(".scroll-progress");
 
-  if ('IntersectionObserver' in window && sections.length) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach((link) => {
-          const active = link.getAttribute('href') === `#${entry.target.id}`;
-          link.classList.toggle('is-active', active);
-          if (active) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
+  const updateProgress = () => {
+    if (!progressBar) return;
+
+    const scrollable =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress =
+      scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+
+    progressBar.style.width = `${progress}%`;
+  };
+
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+
+  // Reveal elements on scroll
+  const revealElements = document.querySelectorAll("[data-reveal]");
+
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
         });
-      });
-    }, { rootMargin: '-35% 0px -55% 0px' });
-    sections.forEach((section) => observer.observe(section));
+      },
+      { threshold: 0.12 }
+    );
+
+    revealElements.forEach((element) => {
+      revealObserver.observe(element);
+    });
+  } else {
+    revealElements.forEach((element) => {
+      element.classList.add("is-visible");
+    });
   }
 
-  // The form prepares an email; it does not claim to submit to a server.
-  const form = document.getElementById('contact-form');
-  const status = document.getElementById('form-status');
-  if (form && status) {
-    const contactEmail = 'techproluxe@gmail.com';
-    const requiredFields = ['name', 'email', 'message'];
+  // Active navigation link
+  const sections = document.querySelectorAll("main section[id]");
+  const navLinks = document.querySelectorAll('.site-nav a[href^="#"]');
 
-    requiredFields.forEach((name) => {
-      const field = form.elements[name];
-      field.addEventListener('input', () => field.removeAttribute('aria-invalid'));
-    });
+  if ("IntersectionObserver" in window && sections.length && navLinks.length) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
 
-    form.addEventListener('submit', (event) => {
+          navLinks.forEach((link) => {
+            const active =
+              link.getAttribute("href") === `#${entry.target.id}`;
+
+            link.classList.toggle("is-active", active);
+          });
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
+
+  // Contact form: opens an email draft
+  const contactForm = document.querySelector("#contact-form");
+
+  if (contactForm) {
+    contactForm.addEventListener("submit", (event) => {
       event.preventDefault();
-      let firstInvalid = null;
 
-      requiredFields.forEach((name) => {
-        const field = form.elements[name];
-        const value = field.value.trim();
-        const validEmail = field.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-        const valid = value.length > 0 && validEmail;
-        field.setAttribute('aria-invalid', String(!valid));
-        if (!valid && !firstInvalid) firstInvalid = field;
-      });
+      const name = contactForm.querySelector('[name="name"]')?.value.trim();
+      const email = contactForm.querySelector('[name="email"]')?.value.trim();
+      const message = contactForm.querySelector('[name="message"]')?.value.trim();
 
-      if (firstInvalid) {
-        status.textContent = 'Please enter your name, a valid email address, and your message.';
-        firstInvalid.focus();
+      if (!name || !email || !message) {
+        alert("Please complete all fields.");
         return;
       }
 
-      const data = new FormData(form);
-      const service = String(data.get('service') || 'General enquiry');
-      const subject = encodeURIComponent(`TECH PRO LUXE enquiry — ${service}`);
+      const subject = encodeURIComponent(`Website enquiry from ${name}`);
       const body = encodeURIComponent(
-        `Name: ${String(data.get('name')).trim()}\nEmail: ${String(data.get('email')).trim()}\nService: ${service}\n\n${String(data.get('message')).trim()}`
+        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
       );
-      status.textContent = 'Your email application should open with the message prepared. Review it and press Send there.';
-      window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+
+      window.location.href =
+        `mailto:techproluxe@gmail.com?subject=${subject}&body=${body}`;
     });
   }
-
-  const year = document.getElementById('current-year');
-  if (year) year.textContent = String(new Date().getFullYear());
-})();
+});
       
