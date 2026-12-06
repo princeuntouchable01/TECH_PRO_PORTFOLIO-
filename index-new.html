@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="TECH PRO LUXE — digital solutions, creative ideas, and technology by OLATUNJI YAYA Destiny, professionally known as Prince.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TECH PRO LUXE — Digital, thoughtfully made">
+  <meta property="og:description" content="Selected work, experiments, and ongoing learning in web development and creative technology.">
+  <title>TECH PRO LUXE — Digital, thoughtfully made</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="TECH PRO LUXE home">
+        <span class="brand__main">TECH PRO</span><span class="brand__accent">LUXE</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+        <span class="nav-toggle__lines" aria-hidden="true"><i></i><i></i></span>
+        <span class="nav-toggle__label">Menu</span>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#home">Home</a></li><li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li><li><a href="#projects">Work</a></li>
+          <li><a href="#journal">Journal</a></li><li><a href="#contact">Contact</a></li>
+        </ul>
+        <a class="nav__cta" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__ambient" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__line"></span> Independent digital creator <span class="eyebrow__dot">·</span> Benin</p>
+          <h1 id="hero-title">Thoughtful digital.<br><em>Made to matter.</em></h1>
+          <p class="hero__lead">I’m <strong>OLATUNJI YAYA Destiny</strong>, professionally known as Prince. I build digital experiences, explore creative technology, and keep learning through real projects.</p>
+          <div class="hero__actions">
+            <a class="button button--gold" href="#projects">Explore selected work <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#about">A little about me <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero__signature"><span class="signature-mark">P.</span><span>Curiosity into craft.<br><b>Ideas into experiences.</b></span></div>
+        </div>
+
+        <div class="hero-art" aria-label="A typographic TECH PRO LUXE studio composition">
+          <div class="hero-art__top"><span>TECH PRO LUXE</span><span>EST. IN PROGRESS</span></div>
+          <div class="hero-art__monogram">T<span>P</span></div>
+          <div class="hero-art__orbit hero-art__orbit--one"></div>
+          <div class="hero-art__orbit hero-art__orbit--two"></div>
+          <div class="hero-art__seal"><span>CREATIVE</span><b>×</b><span>TECHNOLOGY</span></div>
+          <div class="hero-art__bottom"><span>DESIGN / BUILD / LEARN</span><span class="hero-art__index">01 — 04</span></div>
+          <span class="hero-art__vertical">A DIGITAL PRACTICE</span>
+        </div>
+      </div>
+      <div class="container hero__bottomline"><span>Web development · Digital design · Emerging technology</span><a href="#projects">Scroll to explore <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <section class="intro section-light" id="about" aria-labelledby="about-title">
+      <div class="container intro__grid">
+        <div class="section-label"><span>01</span><i></i> The person behind the work</div>
+        <div class="intro__content">
+          <p class="eyebrow eyebrow--dark">A curious mind, a growing practice</p>
+          <h2 id="about-title">Building is how I learn.<br><em>Learning is how I grow.</em></h2>
+          <div class="intro__columns">
+            <p>I’m a student and self-taught developer interested in Computer Science, cybersecurity, web development, and creative technology. I enjoy turning ideas into useful digital experiences and learning by making things.</p>
+            <p>TECH PRO LUXE is where digital solutions and creative ideas meet. This portfolio shares selected projects, current capabilities, and work that is still evolving — with room for the next idea.</p>
+          </div>
+          <div class="principles">
+            <div><span>01</span><b>Curiosity</b><small>Stay open. Keep asking.</small></div>
+            <div><span>02</span><b>Craft</b><small>Make the details count.</small></div>
+            <div><span>03</span><b>Consistency</b><small>Improve through practice.</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services section-paper" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="section-label"><span>02</span><i></i> What I can help with</div><h2 id="services-title">Ideas, shaped<br><em>into useful things.</em></h2></div>
+          <p>Practical digital work with a focus on clarity, thoughtful presentation, and useful functionality.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><span class="service-card__num">01 / DIGITAL</span><div class="service-card__icon">↗</div><h3>Websites &amp; interfaces</h3><p>Responsive websites, landing pages, and frontend experiences designed to communicate clearly.</p><a href="#contact" aria-label="Enquire about websites and interfaces">Discuss a project <span>↗</span></a></article>
+          <article class="service-card"><span class="service-card__num">02 / VISUAL</span><div class="service-card__icon">✳</div><h3>Graphic &amp; brand design</h3><p>Promotional graphics and simple visual identities with consistent typography, colour, and layout.</p><a href="#contact" aria-label="Enquire about graphic and brand design">Discuss a project <span>↗</span></a></article>
+          <article class="service-card"><span class="service-card__num">03 / DIGITAL SYSTEMS</span><div class="service-card__icon">⌘</div><h3>Creative technology</h3><p>Exploratory web applications, API-connected projects, and practical experiments with emerging tools.</p><a href="#contact" aria-label="Enquire about creative technology">Discuss a project <span>↗</span></a></article>
+          <article class="service-card"><span class="service-card__num">04 / SUPPORT</span><div class="service-card__icon">＋</div><h3>Tech support &amp; learning</h3><p>Digital guidance, basic troubleshooting, and approachable technology education.</p><a href="#contact" aria-label="Enquire about technology support">Discuss a project <span>↗</span></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="work section-dark" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-heading section-heading--dark">
+          <div><div class="section-label section-label--dark"><span>03</span><i></i> Selected work</div><h2 id="projects-title">A few things<br><em>made along the way.</em></h2></div>
+          <p>A mix of client work, learning projects, and experiments. Work in progress is identified honestly.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-card work-card--feature">
+            <a class="work-card__visual visual--tilly" href="https://tilydelicacy.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Tilly Delicates website">
+              <span class="visual__overline">CLIENT WEBSITE / 01</span><span class="visual__wordmark">Tilly<br><em>Delicates.</em></span><span class="visual__caption">A digital home for a catering brand</span><span class="visual__arrow">↗</span>
+            </a>
+            <div class="work-card__info"><div><span class="work-card__type">Client project</span><h3>Tilly Delicates</h3><p>A website created to present a catering business and give visitors a clear way to connect.</p></div><a class="round-link" href="https://tilydelicacy.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Tilly Delicates website">↗</a></div>
+            <ul class="tag-list"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </article>
+          <article class="work-card">
+            <a class="work-card__visual visual--ai" href="https://github.com/princeuntouchable01/TP-AI" target="_blank" rel="noopener noreferrer" aria-label="View TP AI source on GitHub">
+              <span class="visual__overline">IN DEVELOPMENT / 02</span><span class="ai-window"><i></i><i></i><i></i><b>TP<span>·</span>AI</b><small>Ideas in progress.</small></span><span class="visual__arrow">↗</span>
+            </a>
+            <div class="work-card__info"><div><span class="work-card__type">In development</span><h3>TP AI</h3><p>An AI assistant project for TECH PRO LUXE. The interface and application work are evolving.</p></div><a class="round-link" href="https://github.com/princeuntouchable01/TP-AI" target="_blank" rel="noopener noreferrer" aria-label="View TP AI source">↗</a></div>
+            <ul class="tag-list"><li>JavaScript</li><li>API</li><li>Web</li></ul>
+          </article>
+          <article class="work-card">
+            <a class="work-card__visual visual--weather" href="https://github.com/princeuntouchable01/Weather_Generator" target="_blank" rel="noopener noreferrer" aria-label="View Weather Generator source on GitHub">
+              <span class="visual__overline">LEARNING PROJECT / 03</span><div class="weather-sun"></div><div class="weather-type">A little<br>closer to<br><em>the forecast.</em></div><span class="visual__arrow">↗</span>
+            </a>
+            <div class="work-card__info"><div><span class="work-card__type">Learning project</span><h3>Weather Generator</h3><p>A weather application for practising JavaScript, API integration, and responsive design.</p></div><a class="round-link" href="https://github.com/princeuntouchable01/Weather_Generator" target="_blank" rel="noopener noreferrer" aria-label="View Weather Generator source">↗</a></div>
+            <ul class="tag-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>API</li></ul>
+          </article>
+          <article class="work-card">
+            <a class="work-card__visual visual--prosite" href="https://github.com/princeuntouchable01/pro.site" target="_blank" rel="noopener noreferrer" aria-label="View Pro Site source on GitHub">
+              <span class="visual__overline">EARLY PROJECT / 04</span><span class="prosite-frame"><b>pro<span>.</span></b><small>THE BEGINNING OF A BUILDING PRACTICE</small><i>01 — FIRST STEPS</i></span><span class="visual__arrow">↗</span>
+            </a>
+            <div class="work-card__info"><div><span class="work-card__type">Early project</span><h3>Pro Site</h3><p>One of my first web projects, built while learning the foundations of website structure and styling.</p></div><a class="round-link" href="https://github.com/princeuntouchable01/pro.site" target="_blank" rel="noopener noreferrer" aria-label="View Pro Site source">↗</a></div>
+            <ul class="tag-list"><li>HTML</li><li>CSS</li><li>Foundations</li></ul>
+          </article>
+        </div>
+        <div class="work-footnote"><span>WORK IS NEVER REALLY FINISHED.</span><span>More experiments are underway <b>↗</b></span></div>
+      </div>
+    </section>
+
+    <section class="capabilities section-light" id="skills" aria-labelledby="skills-title">
+      <div class="container capabilities__grid">
+        <div><div class="section-label"><span>04</span><i></i> Current practice</div><h2 id="skills-title">Tools are useful.<br><em>Curiosity is essential.</em></h2><p class="capabilities__intro">An honest snapshot of what I use, practise, or explore. The list changes as I learn.</p></div>
+        <div class="capability-list">
+          <div><span>01</span><b>HTML5 &amp; CSS3</b><small>Strong foundation</small></div>
+          <div><span>02</span><b>JavaScript</b><small>Learning &amp; building</small></div>
+          <div><span>03</span><b>Git &amp; GitHub</b><small>Comfortable</small></div>
+          <div><span>04</span><b>Graphic &amp; UI design</b><small>Practising</small></div>
+          <div><span>05</span><b>Python</b><small>Learning</small></div>
+          <div><span>06</span><b>Cybersecurity fundamentals</b><small>Learning responsibly</small></div>
+          <div class="capability-tools"><span>ALSO EXPLORING</span><p>Figma <i>·</i> Linux <i>·</i> APIs <i>·</i> Three.js <i>·</i> GSAP</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="journal-section section-paper" id="journal" aria-labelledby="journal-title">
+      <div class="container journal-grid">
+        <div><div class="section-label"><span>05</span><i></i> Notes from the process</div><h2 id="journal-title">The work behind<br><em>the work.</em></h2><p class="journal-intro">Progress is rarely one big moment. More often, it is a collection of small things learned, tested, and improved.</p></div>
+        <ol class="journal-list">
+          <li><span class="journal-list__date">01 / WEB DEVELOPMENT</span><h3>Learning by building</h3><p>From early websites to responsive interfaces and API-connected experiments, each project adds another layer of understanding.</p></li>
+          <li><span class="journal-list__date">02 / TP AI — IN PROGRESS</span><h3>Exploring what comes next</h3><p>Developing an AI assistant concept while strengthening my understanding of JavaScript, backend concepts, and APIs.</p></li>
+          <li><span class="journal-list__date">03 / COMPUTER SCIENCE</span><h3>Building strong foundations</h3><p>Continuing to study Computer Science and cybersecurity through consistent learning and responsible practical work.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="contact-section section-dark" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-copy"><div class="section-label section-label--dark"><span>06</span><i></i> Open for conversations</div><h2 id="contact-title">Have an idea?<br><em>Let's give it shape.</em></h2><p>For website, design, or collaboration enquiries, send a note. Share the idea, the goal, and what you have in mind.</p>
+          <a class="contact-email" href="mailto:techproluxe@gmail.com">techproluxe@gmail.com <span>↗</span></a>
+          <a class="contact-whatsapp" href="https://wa.me/2290143876319" target="_blank" rel="noopener noreferrer">WhatsApp · +229 01 43 87 63 19 ↗</a>
+        </div>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-row"><div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="How should I address you?" required></div><div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div></div>
+          <div class="field"><label for="service">What are you interested in?</label><select id="service" name="service"><option value="">Choose a topic (optional)</option><option>Website design</option><option>Frontend development</option><option>Graphic design</option><option>Brand identity</option><option>Creative technology</option><option>Other enquiry</option></select></div>
+          <div class="field"><label for="message">Tell me a little about it</label><textarea id="message" name="message" rows="4" placeholder="A few details about your idea..." required></textarea></div>
+          <button class="button button--gold" type="submit">Prepare your message <span>↗</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <small class="form-note">Your email app will open with a draft. Nothing is sent or stored by this website.</small>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand brand--footer" href="#home"><span class="brand__main">TECH PRO</span><span class="brand__accent">LUXE</span></a>
+      <p>Digital solutions, creative ideas,<br>and technology for everyone.</p>
+      <div class="footer-social"><a href="https://github.com/princeuntouchable01" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/olatunji-yaya-destiny-89a649437" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://www.instagram.com/tech.pro.luxe/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.tiktok.com/@tech.pro.luxe_official" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a href="https://x.com/ola_tunji01" target="_blank" rel="noopener noreferrer">X · Personal ↗</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> TECH PRO LUXE</span><span>Designed with intention. Built while learning.</span><a href="#top">Back to top ↑</a></div>
+  </footer>
+</body>
+</html>
